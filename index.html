@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Happy New Year 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Cairo:wght@400;600;700;800&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Top Hanging Garland -->
+    <div class="garland">
+      <div class="garland-item">
+        <div class="garland-string" style="height: 24px"></div>
+        <div class="garland-icon">🎄</div>
+      </div>
+      <div class="garland-item">
+        <div class="garland-string" style="height: 14px"></div>
+        <div class="garland-icon">⭐</div>
+      </div>
+      <div class="garland-item">
+        <div class="garland-string" style="height: 28px"></div>
+        <div class="garland-icon">⛄</div>
+      </div>
+      <div class="garland-item">
+        <div class="garland-string" style="height: 18px"></div>
+        <div class="garland-icon">🎁</div>
+      </div>
+      <div class="garland-item">
+        <div class="garland-string" style="height: 26px"></div>
+        <div class="garland-icon">🎅</div>
+      </div>
+      <div class="garland-item">
+        <div class="garland-string" style="height: 16px"></div>
+        <div class="garland-icon">🏠</div>
+      </div>
+    </div>
+
+    <!-- Optional Background Music -->
+    <audio id="bg-music" loop>
+      <source src="../audio/song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Floating Audio Player -->
+    <button class="audio-fab" id="audio-btn" title="تشغيل/إيقاف الموسيقى">
+      <div class="eq-bars"><span></span><span></span><span></span></div>
+    </button>
+
+    <div class="app-container">
+      <!-- 1. LOCK SCREEN -->
+      <section id="lock-screen">
+        <div class="cream-card snow-cap" id="lock-card">
+          <div class="year-title">2027</div>
+          <div class="heart-ornament">
+            <div class="heart-bow">🎀</div>
+            <div class="heart-frame">
+              <img src="../images/photo.jpg" alt="Our Photo" />
+            </div>
+          </div>
+          <div class="script-title">happy new year</div>
+          <div class="subtitle">💍🏡❣️🌲</div>
+          <input
+            type="password"
+            id="pw-input"
+            class="pw-input"
+            placeholder="••••"
+            inputmode="numeric"
+            maxlength="8"
+          />
+          <button class="unlock-btn" id="unlock-btn">🔒 Unlock</button>
+          <div class="error-msg" id="error-msg"></div>
+        </div>
+      </section>
+
+      <!-- MAIN CONTENT AFTER UNLOCK -->
+      <main id="main-content">
+        <!-- 2. LETTER CARD -->
+        <section class="section" id="letter-section">
+          <div class="letter-card snow-cap">
+            <div>
+              <div class="letter-title">my fav person</div>
+              <div id="typewriter-text"></div>
+            </div>
+            <a href="#tree-section" class="next-pill">next &gt;</a>
+          </div>
+        </section>
+
+        <!-- 3. INTERACTIVE CHRISTMAS TREE -->
+        <section class="section" id="tree-section">
+          <h2 class="section-title">زيني شجرتنا</h2>
+          <p class="section-subtitle">كل زينه فيهم جواها يوم بينا مش هنساه</p>
+
+          <div class="tree-stage">
+            <svg class="tree-svg" viewBox="0 0 260 300">
+              <!-- Pot -->
+              <ellipse cx="130" cy="278" rx="34" ry="8" fill="#8f1812" />
+              <path d="M98 248 L162 248 L154 278 L106 278 Z" fill="#c9261e" />
+              <rect x="118" y="220" width="24" height="32" fill="#6e3f1d" />
+              <!-- Tree Layers -->
+              <path d="M130 95 L235 230 L25 230 Z" fill="#186936" />
+              <path d="M130 60 L215 175 L45 175 Z" fill="#1f7f42" />
+              <path d="M130 28 L190 120 L70 120 Z" fill="#279650" />
+              <!-- Top Santa Hat -->
+              <path d="M110 38 Q130 -6 156 32 Z" fill="#d9261f" />
+              <rect x="106" y="34" width="52" height="10" rx="5" fill="#fff" />
+              <circle cx="158" cy="30" r="7" fill="#fff" />
+              <!-- Decorative Lights -->
+              <circle cx="105" cy="95" r="4" fill="#ffd166" />
+              <circle cx="152" cy="105" r="4" fill="#ff595e" />
+              <circle cx="88" cy="148" r="4.5" fill="#8ac926" />
+              <circle cx="135" cy="142" r="4.5" fill="#ffd166" />
+              <circle cx="172" cy="158" r="4.5" fill="#ff595e" />
+              <circle cx="72" cy="205" r="5" fill="#ff595e" />
+              <circle cx="118" cy="198" r="5" fill="#8ac926" />
+              <circle cx="165" cy="202" r="5" fill="#ffd166" />
+              <circle cx="195" cy="212" r="4.5" fill="#4cc9f0" />
+            </svg>
+
+            <!-- Ornaments placed on tree after click -->
+            <div
+              class="tree-ornament"
+              id="orn-0"
+              style="top: 72px; left: 116px"
+            >
+              <img src="../images/photo.jpg" alt="" />
+            </div>
+            <div
+              class="tree-ornament"
+              id="orn-1"
+              style="top: 116px; left: 80px"
+            >
+              <img src="../images/photo.jpg" alt="" />
+            </div>
+            <div
+              class="tree-ornament"
+              id="orn-2"
+              style="top: 124px; left: 156px"
+            >
+              <img src="../images/photo.jpg" alt="" />
+            </div>
+            <div
+              class="tree-ornament"
+              id="orn-3"
+              style="top: 174px; left: 68px"
+            >
+              <img src="../images/photo.jpg" alt="" />
+            </div>
+            <div
+              class="tree-ornament"
+              id="orn-4"
+              style="top: 178px; left: 166px"
+            >
+              <img src="../images/photo.jpg" alt="" />
+            </div>
+          </div>
+
+          <div class="gift-box" id="gift-box">
+            <div class="gift-bow">🎀</div>
+            <div class="ornaments-tray">
+              <div class="tray-ornament" data-index="0">
+                <img src="../images/photo.jpg" alt="" />
+              </div>
+              <div class="tray-ornament" data-index="1">
+                <img src="../images/photo.jpg" alt="" />
+              </div>
+              <div class="tray-ornament" data-index="2">
+                <img src="../images/photo.jpg" alt="" />
+              </div>
+              <div class="tray-ornament" data-index="3">
+                <img src="../images/photo.jpg" alt="" />
+              </div>
+              <div class="tray-ornament" data-index="4">
+                <img src="../images/photo.jpg" alt="" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. POLAROID GALLERY -->
+        <section class="section">
+          <div class="polaroid snow-cap">
+            <img src="../images/photo.jpg" alt="Memory 1" />
+            <p>زي النهاردة السنه الي فاتت كانت اول سنه جديدة لينا سوا</p>
+          </div>
+          <div class="polaroid snow-cap">
+            <img src="../images/photo.jpg" alt="Memory 2" />
+            <p>اول مرة جبتلك ورد</p>
+          </div>
+          <div class="polaroid snow-cap">
+            <img src="../images/photo.jpg" alt="Memory 3" />
+            <p>فاكرة اليوم ده؟</p>
+          </div>
+        </section>
+
+        <!-- 5. COUNTER ("بقالنا سوا") -->
+        <section class="section">
+          <h2 class="section-title">بقالنا سوا</h2>
+          <div class="counter-board snow-cap">
+            <div class="counter-box">
+              <div class="counter-num" id="days">0</div>
+              <div class="counter-label">يوم</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="hours">0</div>
+              <div class="counter-label">ساعة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="minutes">0</div>
+              <div class="counter-label">دقيقة</div>
+            </div>
+            <div class="counter-box">
+              <div class="counter-num" id="seconds">0</div>
+              <div class="counter-label">ثانية</div>
+            </div>
+          </div>
+          <p class="section-subtitle">وكل ثانية بتعدي بحبك أكتر اننا سوا</p>
+        </section>
+
+        <!-- 6. UNFORGETTABLE DATES -->
+        <section class="section">
+          <h2 class="section-title">تواريخ مش هننساها</h2>
+          <div class="date-card snow-cap">
+            <h3>اول مره شوفتك فيها</h3>
+            <span>13 يونيو 2025</span>
+          </div>
+          <div class="date-card snow-cap">
+            <h3>اول خروجه لينا سوا</h3>
+            <span>13 يناير 2026</span>
+          </div>
+          <div class="date-card snow-cap">
+            <h3>فاكرة اليوم ده؟</h3>
+            <span>9 أبريل 2026</span>
+          </div>
+        </section>
+
+        <!-- 7. HANGING WOODEN TAGS -->
+        <section class="section">
+          <div class="tags-row">
+            <div class="wood-tag">بحبك</div>
+            <div class="wood-tag">
+              مبسوط بوجودك دايما سوا<span class="tag-deco">🎄</span>
+            </div>
+            <div class="wood-tag">
+              يارب كل السنين سوا<span class="tag-deco">⭐</span>
+            </div>
+          </div>
+          <div class="tags-row">
+            <div
+              class="wood-tag"
+              style="
+                font-family: &quot;Amiri&quot;, serif;
+                font-style: italic;
+                font-size: 19px;
+              "
+            >
+              merry christmas
+            </div>
+            <div
+              class="wood-tag"
+              style="
+                font-family: &quot;Amiri&quot;, serif;
+                font-style: italic;
+                font-size: 19px;
+              "
+            >
+              love you all<span class="tag-deco">🍃</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Memory Modal -->
+    <div class="modal-overlay" id="memory-modal">
+      <div class="modal-card">
+        <img src="../images/photo.jpg" alt="Memory" />
+        <p id="modal-caption"></p>
+        <button class="modal-close" id="modal-close">حلوة أوي ❤️</button>
+      </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
